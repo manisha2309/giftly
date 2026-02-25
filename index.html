@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giftly — Curated Gifting, Elevated</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════ PAGE: HOMEPAGE ═══════════ -->
+  <div id="page-home" class="page active">
+    <div class="ambient-layer">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+      <div class="ambient-orb orb-3"></div>
+      <div class="grain"></div>
+    </div>
+
+    <nav class="home-nav">
+      <div class="nav-inner">
+        <div class="logo">
+          <div class="logo-mark">G</div>
+          <span class="logo-text">Giftly</span>
+        </div>
+        <div class="nav-links">
+          <!-- <a href="#" class="nav-link">How it works</a> -->
+          <!-- <a href="#" class="nav-link">Occasions</a> -->
+          <!-- <button class="btn btn-nav" onclick="openSignupModal()">Get Started</button> -->
+           <button class="btn btn-nav" id="home-action-btn"></button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="hero-wrap">
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="eyebrow">
+            <div class="eyebrow-dot"></div>
+            <span>The thoughtful gifting platform</span>
+          </div>
+          <h1 class="hero-heading">Never miss a<br /><em>special moment</em></h1>
+          <p class="hero-body">Find your loved ones' wishlists, discover what they truly desire, and gift with intention — every single time.</p>
+
+          <div class="search-module">
+            <div class="search-label">Find someone's wishlist</div>
+            <div class="search-row">
+              <div class="phone-field">
+                <div class="phone-prefix">
+                  <span class="flag">🇮🇳</span>
+                  <span>+91</span>
+                  <div class="prefix-divider"></div>
+                </div>
+                <input type="tel" id="find-phone" maxlength="10" placeholder="Mobile number" autocomplete="tel" />
+              </div>
+              <button class="btn btn-search" onclick="findWishlist()">
+                <span>Find</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+            <div id="find-result" class="find-result"></div>
+          </div>
+
+          <div class="hero-divider"><span>or</span></div>
+
+          <button class="btn btn-create" onclick="openSignupModal()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Create My Wishlist
+          </button>
+
+          <div class="social-proof">
+            <div class="avatars">
+              <div class="av" style="background:linear-gradient(135deg,#F7C5C5,#F5A3A3)">P</div>
+              <div class="av" style="background:linear-gradient(135deg,#C5D9F7,#A3C5F5)">A</div>
+              <div class="av" style="background:linear-gradient(135deg,#C5F7D9,#A3F5C5)">S</div>
+              <div class="av" style="background:linear-gradient(135deg,#F7E5C5,#F5CFA3)">R</div>
+            </div>
+            <p><strong>2,400+</strong> people curating wishlists</p>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="preview-window">
+            <div class="preview-titlebar">
+              <div class="titlebar-dots">
+                <div class="tbd red"></div><div class="tbd amber"></div><div class="tbd green"></div>
+              </div>
+              <span class="titlebar-title">Ananya's Wishlist</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-card" style="--delay:0s">
+                <div class="preview-img" style="background:linear-gradient(135deg,#FDEAEA,#FAD0B0)">🎧</div>
+                <div class="preview-info"><p class="preview-name">Noise-Cancelling Headphones</p><span class="pbadge high">High Priority</span></div>
+              </div>
+              <div class="preview-card" style="--delay:0.1s">
+                <div class="preview-img" style="background:linear-gradient(135deg,#EAF0FD,#B0C8FA)">📚</div>
+                <div class="preview-info"><p class="preview-name">Illustrated Book Collection</p><span class="pbadge medium">Medium Priority</span></div>
+              </div>
+              <div class="preview-card" style="--delay:0.2s">
+                <div class="preview-img" style="background:linear-gradient(135deg,#EAFDF0,#B0FAC8)">🕯️</div>
+                <div class="preview-info"><p class="preview-name">Luxury Candle Set</p><span class="pbadge low">Low Priority</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-badge badge-a"><span>✨</span><span>3 items added today</span></div>
+          <div class="float-badge badge-b"><span>🔗</span><span>Shared with 4 people</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════ PAGE: DASHBOARD ═══════════ -->
+  <div id="page-dashboard" class="page">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-mark sm">G</div>
+        <span class="logo-text">Giftly</span>
+      </div>
+      <p class="sidebar-section-label">Navigation</p>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" onclick="switchSection(this,'section-wishlist')">
+          <div class="nav-icon-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <span>My Wishlist</span>
+        </a>
+        <a class="nav-item" onclick="switchSection(this,'section-add')">
+          <div class="nav-icon-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+          <span>Add Item</span>
+        </a>
+        <a class="nav-item" onclick="switchSection(this,'section-occasions')">
+          <div class="nav-icon-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <span>Occasions</span>
+        </a>
+        <a class="nav-item" onclick="switchSection(this,'section-profile')">
+          <div class="nav-icon-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <span>Profile</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-item back-link" onclick="showPage('home')">
+          <div class="nav-icon-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="mobile-topbar">
+      <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="logo"><div class="logo-mark sm">G</div><span class="logo-text">Giftly</span></div>
+      <div style="width:44px"></div>
+    </div>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <main class="dashboard-main">
+
+      <!-- WISHLIST -->
+      <section id="section-wishlist" class="dash-section active">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Your collection</p>
+            <h2 class="section-title">My Wishlist</h2>
+          </div>
+          <button class="btn btn-primary-sm" onclick="switchSectionByName('section-add')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Item
+          </button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill"><span class="sp-label">Total Items</span><span class="sp-val" id="stat-total">0</span></div>
+          <div class="stat-pill"><span class="sp-label">High Priority</span><span class="sp-val accent-rose" id="stat-high">0</span></div>
+          <div class="stat-pill"><span class="sp-label">Occasions</span><span class="sp-val accent-gold">4</span></div>
+        </div>
+        <div class="wishlist-grid" id="wishlist-grid"></div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>Your wishlist awaits</h3>
+          <p>Add your first item and let loved ones know what you'd adore.</p>
+          <button class="btn btn-primary-sm" onclick="switchSectionByName('section-add')">Add First Item</button>
+        </div>
+      </section>
+
+      <!-- ADD ITEM -->
+      <section id="section-add" class="dash-section">
+        <div class="section-header">
+          <div><p class="section-eyebrow">Curate your list</p><h2 class="section-title">Add New Item</h2></div>
+        </div>
+        <div class="form-layout">
+          <div class="form-card">
+            <div class="form-group">
+              <label>Gift Name <span class="req">*</span></label>
+              <input type="text" id="gift-name" placeholder="e.g. Wireless Noise-Cancelling Headphones" oninput="updatePreview()" />
+              <p class="form-error hidden" id="name-error">Please enter a name for this gift</p>
+            </div>
+            <div class="form-group">
+              <label>Image URL <span class="opt">optional</span></label>
+              <input type="url" id="gift-image" placeholder="https://example.com/product-image.jpg" oninput="updatePreviewImg()" />
+              <p class="form-hint">Paste a product image link for a visual card</p>
+            </div>
+            <div class="form-group">
+              <label>Priority Level</label>
+              <div class="priority-group">
+                <label class="priority-option"><input type="radio" name="priority" value="High" checked onchange="updatePreviewBadge(this.value)" /><div class="priority-box"><div class="p-dot high-dot"></div><div class="p-text"><strong>High</strong><span>Really want this</span></div></div></label>
+                <label class="priority-option"><input type="radio" name="priority" value="Medium" onchange="updatePreviewBadge(this.value)" /><div class="priority-box"><div class="p-dot medium-dot"></div><div class="p-text"><strong>Medium</strong><span>Would love it</span></div></div></label>
+                <label class="priority-option"><input type="radio" name="priority" value="Low" onchange="updatePreviewBadge(this.value)" /><div class="priority-box"><div class="p-dot low-dot"></div><div class="p-text"><strong>Low</strong><span>Nice to have</span></div></div></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Notes <span class="opt">optional</span></label>
+              <textarea id="gift-notes" rows="3" placeholder="Specific color, size, model, or any helpful details…"></textarea>
+            </div>
+            <div class="form-footer">
+              <button class="btn btn-submit" onclick="addItem()">Add to Wishlist <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+              <button class="btn btn-cancel" onclick="cancelAdd()">Cancel</button>
+            </div>
+          </div>
+          <div class="form-preview-col">
+            <p class="preview-label">Live Preview</p>
+            <div class="pmc-wrap">
+              <div class="pmc-img-box" id="preview-img-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+              <div class="pmc-body"><p class="pmc-name" id="preview-name">Gift name appears here</p><span class="priority-badge High" id="preview-badge">High Priority</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OCCASIONS -->
+      <section id="section-occasions" class="dash-section">
+        <div class="section-header">
+          <div><p class="section-eyebrow">Plan ahead</p><h2 class="section-title">Occasions</h2></div>
+          <button class="btn btn-primary-sm" onclick="addOccasion()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Occasion</button>
+        </div>
+        <div class="occasions-grid" id="occasions-list">
+          <div class="occasion-card" style="--d:0s"><div class="occ-top"><div class="occ-icon" style="background:#FFF0F0">🎂</div><span class="occ-tag upcoming">Upcoming</span></div><h3 class="occ-name">Mom's Birthday</h3><p class="occ-date">March 12</p><div class="occ-foot"><span>3 items</span><span class="occ-arr">→</span></div></div>
+          <div class="occasion-card" style="--d:0.07s"><div class="occ-top"><div class="occ-icon" style="background:#FFF5EA">💑</div><span class="occ-tag upcoming">Upcoming</span></div><h3 class="occ-name">Anniversary</h3><p class="occ-date">June 8</p><div class="occ-foot"><span>5 items</span><span class="occ-arr">→</span></div></div>
+          <div class="occasion-card" style="--d:0.14s"><div class="occ-top"><div class="occ-icon" style="background:#FFFEF0">🪔</div><span class="occ-tag festival">Festival</span></div><h3 class="occ-name">Diwali</h3><p class="occ-date">October 20</p><div class="occ-foot"><span>7 items</span><span class="occ-arr">→</span></div></div>
+          <div class="occasion-card" style="--d:0.21s"><div class="occ-top"><div class="occ-icon" style="background:#F0F8FF">🎄</div><span class="occ-tag festival">Festival</span></div><h3 class="occ-name">Christmas</h3><p class="occ-date">December 25</p><div class="occ-foot"><span>4 items</span><span class="occ-arr">→</span></div></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="section-profile" class="dash-section">
+        <div class="section-header">
+          <div><p class="section-eyebrow">Your account</p><h2 class="section-title">Profile</h2></div>
+        </div>
+        <div class="profile-layout">
+          <div class="profile-card">
+            <div class="profile-banner"></div>
+            <div class="profile-inner">
+              <div class="profile-av" id="profile-av-letter">Y</div>
+              <div class="profile-info">
+                <h3 id="profile-display-name">Your Name</h3>
+                <p id="profile-display-phone">+91 —</p>
+                <p id="profile-display-bday" class="profile-bday">🎂 —</p>
+              </div>
+            </div>
+            <div class="profile-stats">
+              <div class="ps-item"><span class="ps-val" id="stat-items">0</span><span class="ps-lbl">Items</span></div>
+              <div class="ps-div"></div>
+              <div class="ps-item"><span class="ps-val">4</span><span class="ps-lbl">Occasions</span></div>
+              <div class="ps-div"></div>
+              <div class="ps-item"><span class="ps-val" id="profile-city-stat">—</span><span class="ps-lbl">City</span></div>
+            </div>
+          </div>
+          <!-- <div class="share-card">
+            <div class="sc-header">
+              <div class="sc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+              <div><h4>Share your wishlist</h4><p>Let loved ones discover what you want</p></div>
+            </div>
+            <div class="sc-link-row">
+              <div class="sc-url">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span id="share-url-display">—</span>
+              </div>
+              <button class="btn btn-copy" onclick="copyLink()">Copy</button>
+            </div>
+          </div>
+        </div> -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════ PAGE: PUBLIC WISHLIST VIEW ═══════════ -->
+  <div id="page-found" class="page">
+    <div class="ambient-layer">
+      <div class="ambient-orb orb-1" style="opacity:0.25"></div>
+      <div class="ambient-orb orb-3" style="opacity:0.2"></div>
+      <div class="grain"></div>
+    </div>
+    <nav class="home-nav">
+      <div class="nav-inner">
+        <div class="logo"><div class="logo-mark">G</div><span class="logo-text">Giftly</span></div>
+        <button class="btn btn-nav" onclick="goBackHome()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back
+        </button>
+      </div>
+    </nav>
+    <main class="found-main">
+      <div class="found-hero">
+        <div class="found-av"><span id="found-initial">A</span></div>
+        <h2 id="found-name">Wishlist</h2>
+        <p id="found-meta" class="found-phone"></p>
+      </div>
+      <div id="found-grid" class="wishlist-grid"></div>
+      <div class="empty-state hidden" id="found-empty">
+        <div class="empty-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3>Nothing here yet</h3>
+        <p>This wishlist is empty — check back soon!</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════ SIGNUP MODAL ═══════════ -->
+  <div class="modal-overlay hidden" id="signup-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="logo-mark sm" style="margin:0 auto 12px">G</div>
+        <h2>Create Your Wishlist</h2>
+        <p>Let friends know exactly what you'd love!</p>
+      </div>
+      <div class="form-group">
+        <label>Your Name <span class="req">*</span></label>
+        <input type="text" id="signup-name" placeholder="e.g. Rahul Verma" />
+        <p class="form-error hidden" id="sname-error">Name is required</p>
+      </div>
+      <div class="form-group">
+        <label>Mobile Number <span class="req">*</span></label>
+        <div class="phone-field">
+          <div class="phone-prefix"><span class="flag">🇮🇳</span><span>+91</span><div class="prefix-divider"></div></div>
+          <input type="tel" id="signup-phone" maxlength="10" placeholder="10-digit number" />
+        </div>
+        <p class="form-error hidden" id="sphone-error">Valid 10-digit number required</p>
+      </div>
+      <div class="form-group">
+        <label>City <span class="opt">optional</span></label>
+        <input type="text" id="signup-city" placeholder="e.g. Mumbai" />
+      </div>
+      <!-- <div class="form-group">
+        <label>Birthday <span class="opt">optional</span></label>
+        <input type="text" id="signup-bday" placeholder="e.g. December 5" />
+      </div> -->
+     <div class="form-group">
+  <label>Birthday <span class="req">*</span></label>
+  <input type="date" id="signup-bday" />
+  <p class="form-error hidden" id="sbday-error">
+    Please enter a valid date of birth
+  </p>
+</div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeSignupModal()">Cancel</button>
+        <button class="btn btn-submit" onclick="submitSignup()">Create Wishlist <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
